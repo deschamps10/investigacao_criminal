@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel - Crimes Não Resolvidos</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#111827;
+    color:#fff;
+    padding:30px;
+}
+
+h1{
+    margin-bottom:5px;
+}
+
+p{
+    color:#9ca3af;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin:30px 0;
+}
+
+.card{
+    background:#1f2937;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    color:#60a5fa;
+    font-size:35px;
+}
+
+.card span{
+    color:#cbd5e1;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:#1f2937;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th{
+    background:#2563eb;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #374151;
+}
+
+tr:hover{
+    background:#374151;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.arquivado{
+    background:#dc2626;
+}
+
+.reabertura{
+    background:#f59e0b;
+}
+
+.andamento{
+    background:#2563eb;
+}
+
+.resolvido{
+    background:#16a34a;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🕵 Sistema de Crimes Não Resolvidos</h1>
+<p>Painel demonstrativo para apresentação do banco de dados.</p>
+
+<div class="cards">
+
+<div class="card">
+<h2 id="casos">5</h2>
+<span>Casos registrados</span>
+</div>
+
+<div class="card">
+<h2 id="suspeitos">5</h2>
+<span>Suspeitos</span>
+</div>
+
+<div class="card">
+<h2 id="evidencias">5</h2>
+<span>Evidências</span>
+</div>
+
+<div class="card">
+<h2 id="detetives">5</h2>
+<span>Detetives</span>
+</div>
+
+</div>
+
+<h2>Casos cadastrados</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Caso</th>
+<th>Cidade</th>
+<th>Data</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tabela">
+
+</tbody>
+
+</table>
+
+<button onclick="carregarDados()">Atualizar Dados</button>
+
+<script>
+
+const casos = [
+
+{
+id:1,
+titulo:"Caso Avenida",
+cidade:"São Paulo",
+data:"12/05/1998",
+status:"Arquivado"
+},
+
+{
+id:2,
+titulo:"Caso Floresta",
+cidade:"Curitiba",
+data:"22/08/2003",
+status:"Arquivado"
+},
+
+{
+id:3,
+titulo:"Caso Porto",
+cidade:"Santos",
+data:"18/10/2015",
+status:"Em andamento"
+},
+
+{
+id:4,
+titulo:"Caso Central",
+cidade:"Rio de Janeiro",
+data:"01/04/2000",
+status:"Em reabertura"
+},
+
+{
+id:5,
+titulo:"Caso Lago",
+cidade:"Manaus",
+data:"15/06/2022",
+status:"Resolvido"
+}
+
+];
+
+function badge(status){
+
+if(status==="Arquivado")
+return '<span class="badge arquivado">Arquivado</span>';
+
+if(status==="Em andamento")
+return '<span class="badge andamento">Em andamento</span>';
+
+if(status==="Em reabertura")
+return '<span class="badge reabertura">Em reabertura</span>';
+
+return '<span class="badge resolvido">Resolvido</span>';
+
+}
+
+function carregarDados(){
+
+let html="";
+
+casos.forEach(caso=>{
+
+html+=`
+<tr>
+<td>${caso.id}</td>
+<td>${caso.titulo}</td>
+<td>${caso.cidade}</td>
+<td>${caso.data}</td>
+<td>${badge(caso.status)}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("tabela").innerHTML=html;
+
+}
+
+carregarDados();
+
+</script>
+
+</body>
+</html>
